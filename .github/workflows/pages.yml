@@ -1,0 +1,54 @@
+name: Publish site
+
+# Publishes the portfolio to GitHub Pages (sachinbalakrishna.cv).
+# The 404 page is Demon Cup, fetched as it is from the Haunted-404- repo each time,
+# so this repo keeps no copy of it and the Haunted repo is never changed.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Get the portfolio
+        uses: actions/checkout@v4
+        with:
+          path: site
+
+      - name: Get the haunted 404 from its own repo
+        uses: actions/checkout@v4
+        with:
+          repository: SachinCreator-CE/Haunted-404-
+          path: haunted
+
+      - name: Use it as the site's 404 page
+        run: |
+          cp haunted/404.html site/404.html
+          cp -r haunted/css haunted/js haunted/assets site/
+          rm -rf site/.git site/.github
+
+      - name: Set up Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v5

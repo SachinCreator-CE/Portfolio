@@ -3,6 +3,9 @@ name: Publish site
 # Publishes the portfolio to GitHub Pages (sachinbalakrishna.cv).
 # The 404 page is Demon Cup, fetched as it is from the Haunted-404- repo each time,
 # so this repo keeps no copy of it and the Haunted repo is never changed.
+# Neon Harbor (the browser game) is fetched the same way from the Neon-Harbour repo
+# and served at /neon-harbour. After updating the game, run this workflow again
+# (Actions → Publish site → Run workflow) to put the new version live.
 on:
   push:
     branches: [main]
@@ -40,6 +43,17 @@ jobs:
           cp haunted/404.html site/404.html
           cp -r haunted/css haunted/js haunted/assets site/
           rm -rf site/.git site/.github
+
+      - name: Get Neon Harbor from its own repo
+        uses: actions/checkout@v4
+        with:
+          repository: SachinCreator-CE/Neon-Harbour
+          path: neon-harbour-src
+
+      - name: Serve the game at /neon-harbour
+        run: |
+          mkdir -p site/neon-harbour
+          cp neon-harbour-src/index.html site/neon-harbour/index.html
 
       - name: Set up Pages
         uses: actions/configure-pages@v5

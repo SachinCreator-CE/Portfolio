@@ -17,6 +17,7 @@
 <title>Sachin Balakrishna — Engineer in the making</title>
 <meta name="description" content="Sachin Balakrishna is a first-year Civil Engineering student at IIT Hyderabad, exploring hardware, software and competitive programming.">
 <meta name="theme-color" content="#F3EFE6">
+<link rel="expect" href="#top" blocking="render">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap">
@@ -144,7 +145,7 @@ html.menu-open body{overflow:hidden}
 .menu-close{appearance:none;border:0;background:none;color:var(--ink);font:500 14.5px var(--font-text);min-height:44px;padding:0;cursor:pointer}
 .menu-links{list-style:none;margin:auto 0 0;padding:0 12px}
 .menu-links li{border-bottom:1px solid var(--rule);overflow:hidden}
-.menu-links a{display:flex;align-items:baseline;justify-content:space-between;padding:14px 0 12px;font:300 clamp(40px,11vw,64px)/1 var(--font-display);letter-spacing:-.03em;color:var(--ink);text-decoration:none;transform:translateY(105%);transition:transform .8s var(--ease-out)}
+.menu-links a{display:flex;align-items:baseline;justify-content:space-between;padding:14px 0 12px;font:300 clamp(28px,min(11vw,calc(12.5vh - 46.5px)),64px)/1 var(--font-display);font-size:clamp(28px,min(11vw,calc(12.5dvh - 46.5px)),64px);letter-spacing:-.03em;color:var(--ink);text-decoration:none;transform:translateY(105%);transition:transform .8s var(--ease-out)}
 .menu-links a small{font:400 11px var(--font-tech);letter-spacing:.06em;color:var(--graphite)}
 .menu.open .menu-links a{transform:none}
 .menu.open .menu-links li:nth-child(2) a{transition-delay:.06s}
@@ -153,6 +154,7 @@ html.menu-open body{overflow:hidden}
 .menu.open .menu-links li:nth-child(5) a{transition-delay:.24s}
 .menu.open .menu-links li:nth-child(6) a{transition-delay:.3s}
 .menu.open .menu-links li:nth-child(7) a{transition-delay:.36s}
+.menu.open .menu-links li:nth-child(8) a{transition-delay:.42s}
 .menu-foot{display:flex;justify-content:space-between;align-items:center;margin-top:28px;padding-inline:12px;font:400 12px var(--font-tech);color:var(--graphite)}
 
 /* ---------- hero (sheet 01) ---------- */
@@ -475,12 +477,13 @@ html.menu-open body{overflow:hidden}
   .play-btn,.sheet-bar{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
   .sheet-bar{background:color-mix(in srgb,var(--paper) 97%,transparent)!important}
 }
-/* touch screens: the paper and its porthole sit in the fixed layer with the drawing; the sheets carry only their grid
-   and their words, which fade in once the paper has opened and out before it closes */
+/* while a sheet comes or goes, the paper and its porthole sit in the fixed layer with the drawing, so the page can
+   scroll at the screen's own rate under a hole that the screen holds still */
+[data-camera] .cam-layer.cam-over{z-index:2} /* the drawing over the page, porthole open */
+[data-camera] .cam-layer.cam-over .cam-rig{background-color:var(--paper)} /* and solid paper round the hole */
+/* touch screens: the layer is as tall as the screen without its address bar, and the rim lives in it */
 [data-camera][data-touch] .cam-layer{bottom:auto;height:100vh;height:100lvh}
 [data-camera][data-touch] .cam-edge{position:absolute;z-index:auto}
-[data-camera][data-touch] .cam-layer.cam-over{z-index:2} /* phones: the drawing over the page, porthole open */
-[data-camera][data-touch] .cam-layer.cam-over .cam-rig{background-color:var(--paper)} /* and solid paper round the hole */
 [data-camera][data-touch] .sheet,[data-camera][data-touch] .hero .stage{will-change:opacity}
 [data-camera] .cam-shut,[data-camera] .cam-shut *{pointer-events:none!important}
 [data-camera][data-touch] .cam-shot{height:118vh;height:118svh}
@@ -564,13 +567,9 @@ html.menu-open body{overflow:hidden}
 /* cursor */
 .cursor{position:fixed;left:0;top:0;z-index:250;pointer-events:none;color:#fff;mix-blend-mode:difference;opacity:0;transition:opacity .25s ease}
 .cursor.on{opacity:1}
-.cx{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}
-.cx::before,.cx::after{content:"";position:absolute;background:currentColor;transition:transform .35s var(--ease-out)}
-.cx::before{left:-17px;top:-.5px;width:34px;height:1px}
-.cx::after{top:-17px;left:-.5px;width:1px;height:34px}
-.cursor.snapping .cx::before,.cursor.snapping .cx::after{transform:scale(0)}
-.cursor.down .cx::before,.cursor.down .cx::after{transform:scale(.6)}
-.snap{position:absolute;left:0;top:0;width:14px;height:14px;will-change:transform}
+/* the drawn pick box only leaves the cursor to snap to something, and goes back into it when it comes home */
+.snap{position:absolute;left:0;top:0;width:15px;height:15px;opacity:0;will-change:transform}
+.cursor.boxed .snap{opacity:1}
 .snap i{position:absolute;width:6px;height:6px;border:0 solid currentColor}
 .snap i:nth-child(1){left:0;top:0;border-left-width:1px;border-top-width:1px}
 .snap i:nth-child(2){right:0;top:0;border-right-width:1px;border-top-width:1px}
@@ -578,7 +577,17 @@ html.menu-open body{overflow:hidden}
 .snap i:nth-child(4){right:0;bottom:0;border-right-width:1px;border-bottom-width:1px}
 .readout{position:absolute;left:0;top:0;font:500 11px/1 var(--font-tech);letter-spacing:.06em;white-space:pre;opacity:0;transition:opacity .2s ease}
 .cursor.reading .readout{opacity:1}
-html.has-cursor,html.has-cursor *{cursor:none!important}
+/* the CAD cursor is the system's own, drawn by the screen at its own rate and never a frame behind the hand:
+   a crosshair with its pick box, and on anything that can be clicked a small cross while the box snaps to it */
+html{--cur-x1:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB8AAAAfCAYAAAAfrhY5AAABEElEQVR4AexTOw7CMAytMhMJsYWRK3AIODIcgiswwsbCAaBvsPRq2UlkVTC0lZ78ebZfZcVpCH7v1+Oy2ZYP7BD8wuJBvUnbKj5Zx6+Cde3mpnFGHrjBq0Ge67TfXHs5HE8WeJDFI8c1lt8UR9PzfrtqIC/QHGLharZLHAPybn9mICfgPHzJt2y3eGtQhF+wOM7BA1Ypj0fXgBNYnNfHtak4p9STh3hPnVeT8IdRQDzai76U1QlxjOFl3AxsVnXICSyuOH2Z5iz4tcvq/mG7184nAp9/FjGDuZrfJV7Gx6PBQzWHmHnPb4rjJCzwQItHjmssvyqe6Sy0z8M0xzHXab8qrovnjlfxuTfaNW+5a/8CAAD//+J6BkoAAAAGSURBVAMA3/yQgOhyQS8AAAAASUVORK5CYII=);--cur-x2:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAD4AAAA+CAYAAABzwahEAAABxElEQVR4AexXQU7DQAyMciYS4haOfIFHlCfDI/gCR7hx4QEgS1iqdr3teu3NWtupZG3j2GOPp6nidRnw+fn+fL2733/J6Psy4DOE+ACeWUkQz0YyuQOKTy5wRg+KZyOZ3AHFJxc4owfFs5FM7oDikwuc0YPi2UgqHLRStlgK3YJBOSmO5tqs+P70fFLYqdScBoNiSzi1fjPx2kLR4tyIf328v9VYaQA1uRRTytf63YhT4e3h8aXGKPbcanIo5jzH+t2VuLWZI/NB/MhpR6gFxSOocGQPUPzIaUeoBcVbVaC3KbLWfG0e1SLT5qXxK205rZaC1eIcnSf1te7K7cornsl74WlxbvcZp+dlhLHinWsXN8Z1q9yopDhunk8pRvJxPJ9SjOTjeD6lmFqf+ae+//9HcDO9T696ZuK9ifbCB/Fek42KC8WjKtOrLyjea7JRcaG4hzLSFiT50lpSjORL8yzXborzG9W1s9TstTy+X8rX+t2IawuPjjcT125XJcJeOCX81G8ivjVudmkTXjgp7qVrE/FLwNHvdSIenfaygHh8jXw7hOK+84yPBsXja+TbIRT3nWd8NCgeXyPfDqG47zzjo/0BAAD//yv7Qt0AAAAGSURBVAMADWBCENMnRXAAAAAASUVORK5CYII=);--cur-s1:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAALCAYAAACprHcmAAAAcElEQVR4AaSOsQmAQBAEn89NzDS0BYvQkrUIWzDUzMQGZB4WllMQ8WHZu73h/nIK7zy2SQqjdIMBmq4f8KhHOELqv8G6T64tuDJ52cyNLkDvqckKvK/L7GLgPTVZrup2dBFKnlOXzRq++X9YN8afLgAAAP//WCeMrQAAAAZJREFUAwCxV06U48dPcgAAAABJRU5ErkJggg==);--cur-s2:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABYAAAAWCAYAAADEtGw7AAAAmUlEQVR4AeySMQqAMAxFS3cXNx29gofQI+shvIKjbi5eQALNpxSSZqiDUiEkJr9P+4l3hue+jiUOwxFnAltAqcYM7oZxokgB0rsZLAGkfgXDmQ9aES++VON+oZB0cR9W0I5qEZhO09CMdQBzo1QG+Ny3VQv+oKahGet80/ZzLljMOaenOf6YD5XKFQwnf2wF7SgF7popXrPiAQAA//8fQKcdAAAABklEQVQDAO9bnin158SpAAAAAElFTkSuQmCC)}
+html[data-theme="dark"]{--cur-x1:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB8AAAAfCAYAAAAfrhY5AAABCklEQVR4AeyT2wkCUQxEZQuwAwsQ7ENbsAbb0RpsQetQsAAr0AaU8xEYQu6DsOjH7sKQxySZJdwMi+S33Bwur9vxg02OWKTFs4LaN4vrNn7mz2sPV80ZlaANpRryWuf95tqf5/U2gg6KeHJaE/lNcZpW+8fVg7zBc8TG1WyXOAPe99NOQc6geXzLt2y3eGtQhp+wOOdQAqu0x+Nr4AwRV+rT2oGTyALxbC99A3+YBeLZXvoGTqMEhvOHWF9DzhBxpT6tnfBrt9X9w3avXU8EX3+WWKFcze8S5/F46FDPEStf8pvinEQEHRjx5LQm8qviehbe12Ge01jrvF8V98Vjx7P42BvtmjfdtX8BAAD//0MwMXIAAAAGSURBVAMACvmOXz0eOvUAAAAASUVORK5CYII=);--cur-x2:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAD4AAAA+CAYAAABzwahEAAABuklEQVR4AexX0UlEQQw8XgF2YAGCfZwtWIPtaA22oHUoWIAVaAPKfCwc2V1INvteltwchHcbMplM5h7cbqeAz83909vPx/MfAt8DRjiFCI8QKjkpXG4k+5mOZ3dY6qPjciPZz3Q8u8NSHx2XG8l+puPZHZb66LjciOaMK+VIyN4jPYCRfSxnt+Pfr3dnQ5x7w1l6oLbXR5t3C9cSrVY3Tfjt49e7JnoL0GBR08Nb89OEg/j38+VBE6i9DA0GNZcY7/epwr3DHImn8CO3vQIXHV/BhSNnoONHbnsFLjo+6gL+TSFG8VYcuBBWnKzfcMsZDdlM2+doXGuuDTediCjiI7jBeb3vON6XiCiO78zdvTFuuPWMRhm+PLV9Sn157o1r9Xf/1PG+IIqIvZ/gQnh53MK9A0ThKTxq81G8dDxq81G8dDxq81G8dHzG5lu3oFZOcrVqWjmJ85ynOY5/U5roDavBoqaHt+anCbcSR9e7hVtvVz3Bs/r0+su8S3jr1qPJySE0mFaN7GM5u4RbiFar3Un4ajLreSi83knuDB3P7W+tjo7XO8mdoeO5/a3V0fF6J7kzdDy3v7W6fwAAAP//S4G+vQAAAAZJREFUAwDtvUISbgfDBwAAAABJRU5ErkJggg==);--cur-s1:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAALCAYAAACprHcmAAAAc0lEQVR4AaSOAQmAQBAEnw9gAwMI9tAKZjCPGaygPQQD2MAEMg8LyymI+LDs3d5wfzmFV7XjIoVRusEAx9x0eNQjHCH132DdJ9cWXJm8bOZGF6D31GQFrod9dTHwnposn9vUuwglz6nLZg3f/D+sG+NPFwAAAP//16Hf9QAAAAZJREFUAwCoZUgulNebjQAAAABJRU5ErkJggg==);--cur-s2:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABYAAAAWCAYAAADEtGw7AAAAnUlEQVR4AeyS0QmAMAxESwdwAwcQ3ENXcAbncQZX0D0EB3ADJ5BAc5RC0nzUD6VCSEyuT3vEO8PT9PMWh+GIM4EtoFRjBl9rN1CkAOndDJYAUr+C4cwHrYgXX6pxv1BIurgPK2hHtQhMp2loxjqAuVEqA9xO564Ff1DT0Ix1/j6WMRcs5pzT0xx/zIdK5QqGkz+2gnaUAnfNFK9Z8QAAAP//RaRdTwAAAAZJREFUAwC/7pWh/eglKQAAAABJRU5ErkJggg==)}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]){--cur-x1:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB8AAAAfCAYAAAAfrhY5AAABCklEQVR4AeyT2wkCUQxEZQuwAwsQ7ENbsAbb0RpsQetQsAAr0AaU8xEYQu6DsOjH7sKQxySZJdwMi+S33Bwur9vxg02OWKTFs4LaN4vrNn7mz2sPV80ZlaANpRryWuf95tqf5/U2gg6KeHJaE/lNcZpW+8fVg7zBc8TG1WyXOAPe99NOQc6geXzLt2y3eGtQhp+wOOdQAqu0x+Nr4AwRV+rT2oGTyALxbC99A3+YBeLZXvoGTqMEhvOHWF9DzhBxpT6tnfBrt9X9w3avXU8EX3+WWKFcze8S5/F46FDPEStf8pvinEQEHRjx5LQm8qviehbe12Ge01jrvF8V98Vjx7P42BvtmjfdtX8BAAD//0MwMXIAAAAGSURBVAMACvmOXz0eOvUAAAAASUVORK5CYII=);--cur-x2:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAD4AAAA+CAYAAABzwahEAAABuklEQVR4AexX0UlEQQw8XgF2YAGCfZwtWIPtaA22oHUoWIAVaAPKfCwc2V1INvteltwchHcbMplM5h7cbqeAz83909vPx/MfAt8DRjiFCI8QKjkpXG4k+5mOZ3dY6qPjciPZz3Q8u8NSHx2XG8l+puPZHZb66LjciOaMK+VIyN4jPYCRfSxnt+Pfr3dnQ5x7w1l6oLbXR5t3C9cSrVY3Tfjt49e7JnoL0GBR08Nb89OEg/j38+VBE6i9DA0GNZcY7/epwr3DHImn8CO3vQIXHV/BhSNnoONHbnsFLjo+6gL+TSFG8VYcuBBWnKzfcMsZDdlM2+doXGuuDTediCjiI7jBeb3vON6XiCiO78zdvTFuuPWMRhm+PLV9Sn157o1r9Xf/1PG+IIqIvZ/gQnh53MK9A0ThKTxq81G8dDxq81G8dDxq81G8dHzG5lu3oFZOcrVqWjmJ85ynOY5/U5roDavBoqaHt+anCbcSR9e7hVtvVz3Bs/r0+su8S3jr1qPJySE0mFaN7GM5u4RbiFar3Un4ajLreSi83knuDB3P7W+tjo7XO8mdoeO5/a3V0fF6J7kzdDy3v7W6fwAAAP//S4G+vQAAAAZJREFUAwDtvUISbgfDBwAAAABJRU5ErkJggg==);--cur-s1:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAALCAYAAACprHcmAAAAc0lEQVR4AaSOAQmAQBAEnw9gAwMI9tAKZjCPGaygPQQD2MAEMg8LyymI+LDs3d5wfzmFV7XjIoVRusEAx9x0eNQjHCH132DdJ9cWXJm8bOZGF6D31GQFrod9dTHwnposn9vUuwglz6nLZg3f/D+sG+NPFwAAAP//16Hf9QAAAAZJREFUAwCoZUgulNebjQAAAABJRU5ErkJggg==);--cur-s2:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABYAAAAWCAYAAADEtGw7AAAAnUlEQVR4AeyS0QmAMAxESwdwAwcQ3ENXcAbncQZX0D0EB3ADJ5BAc5RC0nzUD6VCSEyuT3vEO8PT9PMWh+GIM4EtoFRjBl9rN1CkAOndDJYAUr+C4cwHrYgXX6pxv1BIurgPK2hHtQhMp2loxjqAuVEqA9xO564Ff1DT0Ix1/j6WMRcs5pzT0xx/zIdK5QqGkz+2gnaUAnfNFK9Z8QAAAP//RaRdTwAAAAZJREFUAwC/7pWh/eglKQAAAABJRU5ErkJggg==)}}
+html.has-cursor,html.has-cursor *{cursor:var(--cur-x1) 15 15,crosshair!important}
+html.has-cursor :is(a,button,[data-snap]),html.has-cursor :is(a,button,[data-snap]) *{cursor:var(--cur-s1) 5 5,crosshair!important}
+@supports (cursor:-webkit-image-set(url("data:,") 1x) 1 1,auto){
+  html.has-cursor,html.has-cursor *{cursor:-webkit-image-set(var(--cur-x1) 1x,var(--cur-x2) 2x) 15 15,crosshair!important}
+  html.has-cursor :is(a,button,[data-snap]),html.has-cursor :is(a,button,[data-snap]) *{cursor:-webkit-image-set(var(--cur-s1) 1x,var(--cur-s2) 2x) 5 5,crosshair!important}
+}
 
 .nw{white-space:nowrap}
 
@@ -809,8 +818,14 @@ kbd{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 
 .tuning .tune-btn .tn-icon{animation:bob .5s ease-in-out infinite alternate}
 @keyframes bob{to{transform:translateY(-2px)}}
 
-/* view transition for the theme switch */
+/* the theme switch draws its own circle; moving between the drawing set and the hackathons addendum is a change of sheet:
+   the old one tips back onto the table and the new one slides up over it, its top edge inked */
+@view-transition{navigation:auto;types:sheet}
+@keyframes vt-in{from{transform:translateY(100%)}to{transform:none}}
+@keyframes vt-out{to{transform:perspective(1600px) translateY(-3%) rotateX(12deg) scale(.88);opacity:.25}}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+:root:active-view-transition-type(sheet)::view-transition-old(root){transform-origin:50% 100%;animation:vt-out .9s cubic-bezier(.65,0,.35,1) both}
+:root:active-view-transition-type(sheet)::view-transition-new(root){box-shadow:0 -1px 0 var(--ink);animation:vt-in .9s cubic-bezier(.65,0,.35,1) both}
 
 /* ---------- motion states (only while JS runs the show) ---------- */
 .motion:not(.intro-run):not(.intro-done) .art{visibility:hidden}
@@ -867,11 +882,12 @@ kbd{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 
   .tb-cell:nth-child(4){border-left:0}
   .tb-cell:nth-child(n+4){border-top:1px solid var(--rule-strong)}
 }
-@media (max-width:920px){
+/* the bar holds seven links from 1101px; narrower, they go into the menu */
+@media (max-width:1100px){
   .links{display:none}
   .menu-btn{display:inline-flex}
 }
-@media (max-width:1240px){
+@media (max-width:1300px){
   .nav-tools .theme-toggle .tt-label,.nav-tools .sound-toggle .tt-label{display:none}
   .nav-tools{gap:14px}
 }
@@ -1017,6 +1033,7 @@ kbd{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 
 @media (prefers-reduced-motion:reduce){
   .sound-on .sb-bars i{transform:scaleY(.643)}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0ms!important}
+  @view-transition{navigation:none}
 }
 </style>
 </head>
@@ -1038,6 +1055,7 @@ kbd{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 
       <a class="roll" href="#about"><span class="rt"><span data-t="About">About</span></span></a>
       <a class="roll" href="#journey"><span class="rt"><span data-t="Journey">Journey</span></span></a>
       <a class="roll" href="#interests"><span class="rt"><span data-t="Interests">Interests</span></span></a>
+      <a class="roll" href="hackathon/"><span class="rt"><span data-t="Hackathons">Hackathons</span></span></a>
       <a class="roll" href="https://codeforces.com/profile/Kirito69" target="_blank" rel="noopener noreferrer"><span class="rt"><span data-t="Codeforces">Codeforces</span></span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 10L10 2M4 2h6v6"/></svg><span class="sr-only">(opens in a new tab)</span></a>
       <a class="roll" href="https://www.linkedin.com/in/sachin-balakrishna-240a2a344" target="_blank" rel="noopener noreferrer me"><span class="rt"><span data-t="LinkedIn">LinkedIn</span></span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 10L10 2M4 2h6v6"/></svg><span class="sr-only">(opens in a new tab)</span></a>
       <a class="roll" href="https://github.com/SachinCreator-CE" target="_blank" rel="noopener noreferrer me"><span class="rt"><span data-t="GitHub">GitHub</span></span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 10L10 2M4 2h6v6"/></svg><span class="sr-only">(opens in a new tab)</span></a>
@@ -1061,6 +1079,7 @@ kbd{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 
     <li><a href="#journey">Journey <small>Sheet 03</small></a></li>
     <li><a href="#interests">Interests <small>Sheet 04</small></a></li>
     <li><a href="#contact">Next span <small>Sheet 05</small></a></li>
+    <li><a href="hackathon/">Hackathons <small>Addendum H</small></a></li>
     <li><a href="https://codeforces.com/profile/Kirito69" target="_blank" rel="noopener noreferrer">Codeforces <small>Opens in a new tab</small></a></li>
     <li><a href="https://www.linkedin.com/in/sachin-balakrishna-240a2a344" target="_blank" rel="noopener noreferrer me">LinkedIn <small>Opens in a new tab</small></a></li>
     <li><a href="https://github.com/SachinCreator-CE" target="_blank" rel="noopener noreferrer me">GitHub <small>Opens in a new tab</small></a></li>
@@ -1465,7 +1484,7 @@ kbd{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 
 </div>
 <button class="sheet-bar" type="button" aria-label="Open the sheet menu"><span>Sheet <b data-sb-num>01</b><span class="sb-of"> / 05</span></span><span class="sb-dot" aria-hidden="true"></span><span data-sb-name>Cover</span><span class="sb-prog" aria-hidden="true"><i></i></span></button>
 <div class="sheet-tag" aria-hidden="true"><span>Sheet <b data-st-num>01</b><span class="st-muted"> / 05</span></span><span class="st-sep"></span><span data-st-name>Cover</span><span class="st-sep"></span><span><span class="st-muted">Ch</span> <b data-ch>0+000</b></span></div>
-<div class="cursor" aria-hidden="true"><span class="snap"><i></i><i></i><i></i><i></i></span><span class="cx"></span><span class="readout"></span></div>
+<div class="cursor" aria-hidden="true"><span class="snap"><i></i><i></i><i></i><i></i></span><span class="readout"></span></div>
 
 <script>
 (() => {
@@ -1697,33 +1716,11 @@ kbd{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 
     return { play, toggle, pluck, note, quantize, ready, drum, music, setZone, get zone() { return zone; }, get on() { return on; }, get live() { return live(); } };
   })();
 
-  /* ---------- inertial wheel scrolling (mouse wheels and trackpads only) ---------- */
-  const smooth = (() => {
-    if (!fine || !motion) return { stop() {} };
-    let target = scrollY, current = scrollY, running = false, last = 0;
-    const max = () => Math.max(0, document.documentElement.scrollHeight - innerHeight);
-    function frame(now) {
-      if (!running) { last = 0; return; }
-      // the page was scrolled some other way (keys, the scrollbar): let that win
-      if (Math.abs(scrollY - current) > 3) { running = false; last = 0; return; }
-      const dt = last ? Math.min(64, now - last) : 16.7;
-      last = now;
-      current += (target - current) * (1 - Math.pow(1 - 0.11, dt / 16.7));
-      if (Math.abs(target - current) < 0.4) { current = target; running = false; }
-      scrollTo(0, current);
-      requestTick(); // everything that follows the scroll draws in this same frame
-      if (running) frames.request(frame, 0); else last = 0;
-    }
-    addEventListener('wheel', (e) => {
-      if (e.ctrlKey || doc.classList.contains('menu-open') || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-      e.preventDefault();
-      const unit = e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? innerHeight : 1;
-      if (!running) { current = scrollY; target = scrollY; }
-      target = clamp(target + e.deltaY * unit, 0, max());
-      if (!running) { running = true; frames.request(frame, 0); }
-    }, { passive: false });
-    return { stop() { running = false; } };
-  })();
+  /* ---------- scrolling is the browser's own ----------
+     A trackpad's momentum, at the screen's own rate (120 Hz on a ProMotion display), runs ahead of any script and
+     never waits for one. A script that steers the wheel can only move the page as often as the page draws: in Safari
+     that is 60 times a second, so it would halve the frame rate of every scroll. Everything that follows the scroll
+     reads it instead, and nothing on the page is pinned to the drawing behind it (see the camera's portholes). */
 
   /* ---------- the drawing: split cable bundles into single cables ---------- */
   const art = $('#art');
@@ -1832,7 +1829,6 @@ kbd{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 
     const focus = () => { if (target.id !== 'top') target.focus({ preventScroll: true }); };
     if (!motion) { scrollTo(0, y); focus(); return; }
     stopScroll();
-    smooth.stop();
     const y0 = scrollY, dy = y - y0, t0 = performance.now();
     const dur = clamp(Math.abs(dy) / 2.4, 650, 1500);
     const ease = (t) => (t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2);
@@ -2088,6 +2084,13 @@ void main() {
   const LIQUID = { speed: 0.44, iterations: 8, scale: 2.63, dotFactor: 0.03, dotMultiplier: 0.61, vOffset: 0.0, intensityFactor: 0.37, expFactor: 0.5, noiseIntensity: 4.0, colorFactors: [1.0, -0.3, 1.6], colorShift: 0.1, logoInteractStrength: 0.1 };
   // one clock for every liquid wordmark, so the opening's name and the top bar's flow as one; hovering stirs it
   const liquidClock = { t: 6, at: 0, rate: 1, stir: 0 };
+  // while the page is being scrolled the ink holds still (nobody reads the title bar mid-scroll, and the scroll gets
+  // the whole frame); it flows on a fifth of a second after the page settles, from where it stopped
+  const scrollQuiet = (() => {
+    let until = 0;
+    addEventListener('scroll', () => { until = performance.now() + 200; }, { passive: true });
+    return () => Math.max(0, until - performance.now());
+  })();
   const liquidTime = (now) => {
     if (now !== liquidClock.at) {
       const dt = liquidClock.at ? Math.min((now - liquidClock.at) / 1000, 0.1) : 0;
@@ -2101,7 +2104,7 @@ void main() {
   // liquidInk(host): the host's lettering in liquid ink. A canvas over the letters draws them; the text itself stays in
   // the page (for reading, selecting and finding), only its colour goes. Returns null where WebGL is not available.
   function liquidInk(host, opts) {
-    const o = Object.assign({ fps: 60, shine: 0.6, maxDpr: 2, stir: false }, opts);
+    const o = Object.assign({ fps: 60, shine: 0.6, maxDpr: 2, stir: false, holdOnScroll: false }, opts);
     const canvas = document.createElement('canvas');
     canvas.className = 'liquid';
     canvas.setAttribute('aria-hidden', 'true');
@@ -2244,6 +2247,8 @@ void main() {
     function tick(now) {
       tickId = 0;
       if (disposed) return;
+      const hold = o.holdOnScroll && shown && !still ? scrollQuiet() : 0;
+      if (hold) { if (!waitT) waitT = setTimeout(() => { waitT = 0; schedule(); }, hold + 16); return; }
       if (dirty && !frozen) { dirty = false; ready = layout(); }
       if (!ready) return;
       if (!still && last) {
@@ -2359,7 +2364,7 @@ void main() {
     const brand = $('.nav .brand');
     if (!brand) return;
     const start = () => {
-      const ink = liquidInk(brand, { fps: 30, shine: 0.6, maxDpr: 3, stir: true });
+      const ink = liquidInk(brand, { fps: 30, shine: 0.6, maxDpr: 3, stir: true, holdOnScroll: true });
       if (ink) addEventListener('pagehide', (e) => { if (!e.persisted) ink.dispose(); });
     };
     let font = '';
@@ -3612,7 +3617,7 @@ fn fs_main(@location(0) uv: vec2f) -> @location(0) vec4f {
           if (sbNum) { sbNum.textContent = num; sbName.textContent = cur.dataset.sheetName; }
         }, 180);
       }
-      const m = Math.round(y * 0.25);
+      const m = Math.round(Math.max(0, y) * 0.25); // a trackpad can pull the page past its top: the chainage stays at 0+000
       const chain = `${Math.floor(m / 1000)}+${String(m % 1000).padStart(3, '0')}`;
       if (chain !== lastChain) {
         // new text means new layout, and a layout in the same frame as a camera move makes the browser re-set every label
@@ -3646,8 +3651,10 @@ fn fs_main(@location(0) uv: vec2f) -> @location(0) vec4f {
     const shades = [[3, 4, 0.2], [8, 6, 0.11], [15, 9, 0.05]].map(([off, w, o]) => ({ off, c: mk('circle', { class: 'ce-shade', 'stroke-width': w, opacity: o }, edge) }));
     const rim = mk('circle', { class: 'ce-rim' }, edge);
     edge.style.display = 'none';
-    // on touch screens the page scrolls natively, ahead of any script, so nothing on it is clipped to follow the camera:
-    // instead the drawing comes over the page with a porthole cut in it, and the porthole opens onto the real sheet
+    // the page scrolls natively, ahead of any script, so nothing on it is clipped to follow the camera: instead the
+    // drawing comes over the page with a porthole cut in it, and the porthole opens onto the real sheet. Drawing, hole
+    // and rim are all held by the screen, so they stay together however far the page has run ahead of the script.
+    // Touch screens differ only in pace and framing (and their address bar)
     const touch = !fine;
     if (touch) doc.setAttribute('data-touch', '');
     // the large viewport height: it does not change while the address bar slides in and out
@@ -3845,9 +3852,9 @@ fn fs_main(@location(0) uv: vec2f) -> @location(0) vec4f {
       // grid lines sit where the page's own 32px grid sits on the cover, then scale with the drawing
       const gs = 32 / s0, gx0 = home.x - (W / 2 + 0.5) / s0, gy0 = home.y - (H / 2 + 0.5) / s0;
       const all = cover ? [cover].concat(pages) : pages;
-      all.forEach((pg) => { pg.state = ''; pg.clip = null; pg.op = null; });
+      all.forEach((pg) => { pg.state = ''; pg.op = null; pg.wc = null; });
       M = { W, H, segs, ox, oy, bubR, capAt, gs, gx0, gy0, pages: all, cover, coverAt: pages[last].ee + 2 };
-      if (touch) holeFor = '';
+      holeFor = '';
       notes.forEach((list) => list.forEach((nt) => { nt.w = 0; nt.side = 0; }));
     }
 
@@ -4022,53 +4029,27 @@ fn fs_main(@location(0) uv: vec2f) -> @location(0) vec4f {
       if (state === 'enter') return Math.min(far, R * smooth(clamp01(p / 0.22)) * Math.exp(k * swell(clamp01((p - 0.03) / 0.94))));
       return R * (1 - smooth(clamp01((p - 0.72) / 0.28))) * Math.exp(k * (1 - swell(clamp01(p / 0.88))));
     }
-    function setSheet(pg, state, clip, op, warm) {
-      if (pg.state !== state) { pg.state = state; pg.el.classList.toggle('cam-shut', state === 'shut'); }
+    function setFade(pg, state, op, warm) {
+      if (pg.state !== state) { pg.state = state; pg.el.classList.toggle('cam-shut', state !== 'open'); }
       // its own layer from a little before the porthole opens until it closes, made once rather than at every change of
       // state, so no frame of the move has to paint the sheet afresh
-      const wc = warm ? 'transform' : '';
+      const wc = warm ? 'opacity' : '';
       if (wc !== pg.wc) { pg.wc = wc; pg.el.style.willChange = wc; }
-      if (clip !== pg.clip) { pg.clip = clip; pg.el.style.clipPath = clip; }
-      if (op !== pg.op) { pg.op = op; pg.el.style.opacity = op; }
-    }
-    function portholes(v, Y) {
-      const { W, H } = M;
-      let rimOn = false;
-      M.pages.forEach((pg) => {
-        const [state, p] = sheetState(pg, Y);
-        const warm = state !== 'shut' || (Y > pg.es - 0.5 * H && Y < pg.es);
-        if (state === 'open') { setSheet(pg, state, '', '', warm); return; }
-        if (state === 'shut') { setSheet(pg, state, 'circle(0px at 0px 0px)', '', warm); return; }
-        const [rx, ry, rr] = shots[pg.k].ring;
-        const cx = (rx - v.x) * v.s + W / 2, cy = (ry - v.y) * v.s + H / 2, R = rr * v.s;
-        const far = Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)) + 6;
-        const r = Math.max(0, aperture(state, p, R, far));
-        setSheet(pg, state, `circle(${r.toFixed(1)}px at ${(cx - pg.left).toFixed(1)}px ${(cy - (pg.top - Y)).toFixed(1)}px)`, '', warm);
-        if (r > 0.5 && r < far - 1) {
-          rimOn = true;
-          rim.setAttribute('cx', cx.toFixed(1)); rim.setAttribute('cy', cy.toFixed(1)); rim.setAttribute('r', r.toFixed(1));
-          shades.forEach((sd) => { sd.c.setAttribute('cx', cx.toFixed(1)); sd.c.setAttribute('cy', cy.toFixed(1)); sd.c.setAttribute('r', (r + sd.off).toFixed(1)); });
-        }
-      });
-      if (edge.style.display !== (rimOn ? '' : 'none')) edge.style.display = rimOn ? '' : 'none';
-    }
-
-    function setFade(pg, state, op) {
-      if (pg.state !== state) { pg.state = state; pg.el.classList.toggle('cam-shut', state !== 'open'); }
       const o = op >= 0.999 ? '' : op.toFixed(3);
       if (o !== pg.op) { pg.op = o; pg.el.style.opacity = o; }
     }
-    // phones: while a sheet comes or goes, the drawing lies over the page with a round hole in it. The hole opens from
-    // the callout to the whole screen as the sheet comes in, and closes back onto the callout as it goes, showing the
-    // real page, crisp, at its own scroll; outside those moments the drawing lies under the page as everywhere else
-    let holeFor = '';
-    function portholesTouch(v, Y) {
+    // while a sheet comes or goes, the drawing lies over the page with a round hole in it. The hole opens from the
+    // callout to the whole screen as the sheet comes in, and closes back onto the callout as it goes, showing the real
+    // page, crisp, at its own scroll; outside those moments the drawing lies under the page
+    let holeFor = '', veilOp = '';
+    function portholes(v, Y) {
       const { W, H } = M;
       let on = false, r = 0, cx = 0, cy = 0;
       M.pages.forEach((pg) => {
         const [state, p] = sheetState(pg, Y);
+        const warm = state !== 'shut' || (Y > pg.es - 0.5 * H && Y < pg.es);
         // the cover's own words go as its porthole nears the callout, so the last of it closes on clean paper
-        setFade(pg, state, state === 'shut' ? 0 : pg.cover && state === 'exit' ? 1 - smooth(clamp01((p - 0.2) / 0.25)) : 1);
+        setFade(pg, state, state === 'shut' ? 0 : pg.cover && state === 'exit' ? 1 - smooth(clamp01((p - 0.2) / 0.25)) : 1, warm);
         if (state !== 'enter' && state !== 'exit') return;
         const [rx, ry, rr] = shots[pg.k].ring;
         const x = (rx - v.x) * v.s + W / 2, y = (ry - v.y) * v.s + H / 2, R = rr * v.s;
@@ -4077,6 +4058,17 @@ fn fs_main(@location(0) uv: vec2f) -> @location(0) vec4f {
         if (rr2 >= far - 0.5) return; // wide open: the sheet is simply the page
         on = true; r = Math.max(0, rr2); cx = x; cy = y;
       });
+      // an open sheet is tracing paper, so the drawing shows faintly through it. Inside a porthole the sheet lies on
+      // plain paper, so the drawing goes from under a sheet just before its porthole closes and comes back just after
+      // one has opened: it never jumps into or out of the paper
+      let veil = 1;
+      if (!on) M.pages.forEach((pg) => {
+        if (pg.cover) return; // the cover's paper is its own
+        if (pg.state === 'enter' || pg.state === 'exit') veil = 0; // wide open
+        else if (pg.state === 'open') veil = Math.min(veil, clamp01((Y - pg.ee) / (0.12 * H)), clamp01((pg.xs - Y) / (0.12 * H)));
+      });
+      const vo = veil >= 0.999 ? '' : veil.toFixed(3);
+      if (vo !== veilOp) { veilOp = vo; layer.style.opacity = vo; }
       const key = on ? `${r.toFixed(1)}|${cx.toFixed(1)}|${cy.toFixed(1)}` : '';
       if (key === holeFor) return;
       holeFor = key;
@@ -4093,20 +4085,19 @@ fn fs_main(@location(0) uv: vec2f) -> @location(0) vec4f {
       }
     }
 
-    // phones: the camera follows the scroll a beat behind, like something with weight, so a flick glides rather than jumps
+    // the camera follows the scroll a beat behind, like something with weight, so a flick glides rather than jumps
+    // (and a mouse wheel's notches, which the page takes in steps, become one move)
     let Ys = null, lastNow = 0, glideLoop = 0, drawnY = NaN, hintsAway = false, hintsFar = false, hintsAt = 0;
     function update(force, y) {
       if (doc.classList.contains('play-mode') || !M) return;
       let Y = y === undefined ? frames.y() : y;
       if (Y !== heading.y) { heading.dir = Y > heading.y ? 1 : -1; heading.y = Y; }
-      if (touch) {
-        const t = performance.now();
-        if (Ys === null || force) Ys = Y;
-        else { const dt = Math.min(0.05, Math.max(0, (t - lastNow) / 1000)); Ys += (Y - Ys) * (1 - Math.exp(-dt / 0.12)); if (Math.abs(Y - Ys) < 0.6) Ys = Y; }
-        lastNow = t;
-        if (Ys !== Y && !glideLoop) glideLoop = frames.request(() => { glideLoop = 0; update(); }, 1);
-        Y = Ys;
-      }
+      const tn = performance.now();
+      if (Ys === null || force) Ys = Y;
+      else { const dt = Math.min(0.05, Math.max(0, (tn - lastNow) / 1000)); Ys += (Y - Ys) * (1 - Math.exp(-dt / 0.12)); if (Math.abs(Y - Ys) < 0.6) Ys = Y; }
+      lastNow = tn;
+      if (Ys !== Y && !glideLoop) glideLoop = frames.request(() => { glideLoop = 0; update(); }, 1);
+      Y = Ys;
       if (!force && Math.abs(Y - drawnY) < 0.01) return;
       drawnY = Y;
       // the cover's hints go as the camera leaves the cover, and once faded they leave the drawing (words cost a re-set
@@ -4120,7 +4111,7 @@ fn fs_main(@location(0) uv: vec2f) -> @location(0) vec4f {
       if (rest !== hiddenRig) { hiddenRig = rest; layer.style.visibility = rest ? 'hidden' : ''; }
       const { sg, p, v } = viewAt(Y);
       pace(v);
-      if (touch) portholesTouch(v, Y); else portholes(v, Y);
+      portholes(v, Y);
       if (rest && !force) return;
       // the camera leans into a move, as if swooping low over the sheet
       let tilt = 'none';
@@ -4133,8 +4124,11 @@ fn fs_main(@location(0) uv: vec2f) -> @location(0) vec4f {
       pencil(v, sg, p);
       shots.forEach((sh, i) => {
         const pg = M.pages[M.cover ? i + 1 : i];
-        const on = Y >= M.capAt[i] && (!touch || Y < pg.es);
+        const on = Y >= M.capAt[i] && Y < pg.es;
         if (sh.capOn !== on) { sh.capOn = on; sh.cap.classList.toggle('on', on); }
+        // the detail's title clears as it leaves its place, before the drawing comes over the page for the porthole
+        const f = clamp01((pg.es - Y) / (0.2 * M.H)), op = f >= 1 ? '' : f.toFixed(3);
+        if (op !== sh.fade) { sh.fade = op; sh.el.style.opacity = op; }
       });
     }
     function relayout() { measure(); update(true); }
@@ -4165,11 +4159,14 @@ fn fs_main(@location(0) uv: vec2f) -> @location(0) vec4f {
     });
   }
 
-  /* ---------- CAD cursor with object snap ---------- */
+  /* ---------- CAD cursor with object snap ----------
+     The crosshair and its pick box are the system's own cursor (see the stylesheet), so the screen draws them at its
+     own rate with nothing in between. This draws only the moment of snapping: the box leaves the cursor, closes on
+     what is under it, and comes home into the cursor once the pointer leaves */
   if (fine && motion) safe(() => {
-    const cur = $('.cursor'), cx = $('.cx', cur), snap = $('.snap', cur), ro = $('.readout', cur);
-    let mx = -100, my = -100, sx = -100, sy = -100, sw = 14, sh = 14, target = null, live = false, raf = 0, last = 0;
-    let box = null, boxY = 0, boxFixed = false, lastXY = '', lastSnap = '', lastW = '', lastH = '';
+    const cur = $('.cursor'), snap = $('.snap', cur), ro = $('.readout', cur);
+    let mx = -100, my = -100, sx = -100, sy = -100, sw = 15, sh = 15, target = null, live = false, raf = 0, last = 0, boxed = false;
+    let box = null, boxY = 0, boxFixed = false, lastSnap = '', lastW = '', lastH = '';
     const SNAP = 'a, button, [data-snap]';
     // a snapped target is measured when the pointer meets it; scrolling then moves the box by arithmetic
     const grab = () => {
@@ -4179,20 +4176,24 @@ fn fs_main(@location(0) uv: vec2f) -> @location(0) vec4f {
     };
     function loop(now) {
       const dt = last ? now - last : 16.67; last = now;
-      const xy = `translate3d(${mx}px,${my}px,0)`;
-      if (xy !== lastXY) { lastXY = xy; cx.style.transform = xy; }
       let tx, ty, tw, th;
       if (box) {
         const shift = boxFixed ? 0 : frames.y() - boxY;
         tx = box.left - 7; ty = box.top - shift - 7; tw = box.width + 14; th = box.height + 14;
-      } else { tx = mx - 7; ty = my - 7; tw = 14; th = 14; }
-      const k = perFrame(target ? 0.24 : 0.5, dt);
-      sx = lerp(sx, tx, k); sy = lerp(sy, ty, k); sw = lerp(sw, tw, k); sh = lerp(sh, th, k);
-      const t = `translate3d(${sx.toFixed(1)}px,${sy.toFixed(1)}px,0)`, w = sw.toFixed(1) + 'px', h = sh.toFixed(1) + 'px';
-      if (t !== lastSnap) { lastSnap = t; snap.style.transform = t; }
-      if (w !== lastW) { lastW = w; snap.style.width = w; }
-      if (h !== lastH) { lastH = h; snap.style.height = h; }
+      } else { tx = mx - 7; ty = my - 7; tw = 15; th = 15; } // exactly where the cursor's own pick box is drawn
+      if (boxed || target) {
+        const k = perFrame(target ? 0.24 : 0.5, dt);
+        sx = lerp(sx, tx, k); sy = lerp(sy, ty, k); sw = lerp(sw, tw, k); sh = lerp(sh, th, k);
+      } else { sx = tx; sy = ty; sw = tw; sh = th; } // at home in the cursor: nothing to draw
       const settled = Math.abs(tx - sx) < 0.05 && Math.abs(ty - sy) < 0.05 && Math.abs(tw - sw) < 0.05 && Math.abs(th - sh) < 0.05;
+      const out = !!target || !settled;
+      if (out) {
+        const t = `translate3d(${sx.toFixed(1)}px,${sy.toFixed(1)}px,0)`, w = sw.toFixed(1) + 'px', h = sh.toFixed(1) + 'px';
+        if (t !== lastSnap) { lastSnap = t; snap.style.transform = t; }
+        if (w !== lastW) { lastW = w; snap.style.width = w; }
+        if (h !== lastH) { lastH = h; snap.style.height = h; }
+      }
+      if (out !== boxed) { boxed = out; cur.classList.toggle('boxed', out); }
       raf = live && !settled ? requestAnimationFrame(loop) : 0;
       if (!raf) last = 0;
     }
@@ -4231,13 +4232,14 @@ fn fs_main(@location(0) uv: vec2f) -> @location(0) vec4f {
       }
       target = t;
       grab(); wake();
-      cur.classList.toggle('snapping', !!t);
     });
     document.addEventListener('mouseout', (e) => {
-      if (!e.relatedTarget) { cur.classList.remove('on'); live = false; cancelAnimationFrame(raf); doc.classList.remove('has-cursor'); }
+      if (!e.relatedTarget) {
+        cur.classList.remove('on', 'boxed'); live = false; boxed = false; target = null; box = null;
+        cancelAnimationFrame(raf); raf = 0; last = 0;
+        doc.classList.remove('has-cursor');
+      }
     });
-    addEventListener('pointerdown', () => cur.classList.add('down'));
-    addEventListener('pointerup', () => cur.classList.remove('down'));
   });
 
   /* ---------- opening sequence: a compass draws the sun, then hands it to the drawing ---------- */

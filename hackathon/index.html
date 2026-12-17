@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hackathons — Sachin Balakrishna</title>
-<meta name="description" content="Sachin Balakrishna's hackathons: Flagsmith Flag Debt at Toggle Wars, marked 18 out of 20 by the judges, and Demon Cup, a haunted football 404 page, at haX.baby's 404 Hackathon.">
+<meta name="description" content="Sachin Balakrishna's hackathons: Flagsmith Flag Debt at Toggle Wars, marked 18 out of 20 by the judges, and Demon Cup, a haunted football 404 page, marked 81 out of 100 at haX.baby's 404 Hackathon.">
 <meta name="theme-color" content="#F3EFE6">
 <link rel="expect" href="#top" blocking="render">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23F3EFE6'/%3E%3Ccircle cx='40' cy='26' r='14' fill='%230648DA'/%3E%3Cpath d='M8 50L56 38M40 18L30 52M40 18L48 50' stroke='%230648DA' stroke-width='3' fill='none'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Hackathons — Sachin Balakrishna">
-<meta property="og:description" content="Two hackathons in five days: an agent skill for Flagsmith, marked 18/20, and a haunted football 404 page for haX.baby.">
+<meta property="og:description" content="Two hackathons in five days: an agent skill for Flagsmith, marked 18/20, and a haunted football 404 page for haX.baby, marked 81/100.">
 <meta property="og:url" content="https://sachinbalakrishna.cv/hackathon/">
 <meta property="og:image" content="https://sachinbalakrishna.cv/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -255,6 +255,9 @@ main{container-type:inline-size}
 .pips{display:flex;gap:4px}
 .pips i{width:11px;height:11px;border:1px solid var(--ink)}
 .pips i.on{background:var(--ink)}
+/* where a mark isn't out of five: a gauge as wide as five pips, ticked at fifths and filled to the mark */
+.gauge{position:relative;width:71px;height:11px;border:1px solid var(--ink);background:repeating-linear-gradient(90deg,transparent 0 calc(20% - 1px),var(--rule-strong) calc(20% - 1px) 20%)}
+.gauge i{position:absolute;inset:0;background:var(--ink);transform-origin:0 50%;transform:scaleX(var(--v));transition:transform 1s var(--ease-out)}
 .readings .val{font:500 13px var(--font-tech);min-width:2.6em;text-align:right}
 .shipped{margin:6px 0 4px;font:italic 300 clamp(52px,4.8cqw,84px)/.95 var(--font-display);letter-spacing:-.035em;color:var(--red)}
 .facts{margin:16px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--rule)}
@@ -522,6 +525,8 @@ html.has-cursor :is(a,button,[data-snap]),html.has-cursor :is(a,button,[data-sna
 [data-rv].in .result>.dl{transition-delay:1.9s}
 .motion [data-rv]:not(.in) .pips i{opacity:0;transform:scale(0)}
 [data-rv].in .pips i{transition-delay:calc(1.1s + var(--p) * .06s)}
+.motion [data-rv]:not(.in) .gauge i{transform:scaleX(0)}
+[data-rv].in .gauge i{transition-delay:calc(1.1s + var(--i) * .1s)}
 .motion [data-rv]:not(.in) .readings div{opacity:0;transform:translateX(-16px)}
 [data-rv].in .readings div{transition-delay:calc(.8s + var(--i) * .08s)}
 .motion [data-rv]:not(.in) .shipped{opacity:0}
@@ -742,7 +747,7 @@ html.has-cursor :is(a,button,[data-snap]),html.has-cursor :is(a,button,[data-sna
       <div class="prog-row" style="--s:.744;--e:.944;--r:1">
         <p class="prog-name"><span class="pn-no">H-02</span><a href="#hack404">Demon Cup: The Lost Fixture</a><span class="pn-ev">404 Hackathon, by haX.baby</span></p>
         <div class="prog-track"><span class="bar"></span><span class="ms" aria-hidden="true"></span><span class="bar-t end">29 Nov 17:17 to 30 Nov 17:17</span></div>
-        <p class="prog-res"><span class="stamp">Shipped</span><span class="pr-sub">A verified submission</span></p>
+        <p class="prog-res"><span class="stamp">81/100</span><span class="pr-sub">Judges’ marks</span></p>
       </div>
       <figcaption id="prog-cap"><span><b>Programme</b>&ensp;<i>Two builds, back to back, in the last week of November 2026</i></span><span>Times in IST</span></figcaption>
     </figure>
@@ -859,18 +864,22 @@ html.has-cursor :is(a,button,[data-snap]),html.has-cursor :is(a,button,[data-sna
             <thead><tr><th scope="col">Rev</th><th scope="col">Date</th><th scope="col">Description</th></tr></thead>
             <tbody>
               <tr style="--i:0"><td><svg class="dl" viewBox="0 0 24 22" role="img" aria-label="A"><path d="M12 1.5L22.5 20.5H1.5Z"/><text x="12" y="17">A</text></svg></td><td>29–30 Nov</td><td>Built in 24 hours and shipped</td></tr>
-              <tr style="--i:1" class="red"><td><svg class="dl dl-red" viewBox="0 0 24 22" role="img" aria-label="B"><path d="M12 1.5L22.5 20.5H1.5Z"/><text x="12" y="17">B</text></svg></td><td>Dec 2026</td><td>Verified, and a certificate issued</td></tr>
+              <tr style="--i:1"><td><svg class="dl" viewBox="0 0 24 22" role="img" aria-label="B"><path d="M12 1.5L22.5 20.5H1.5Z"/><text x="12" y="17">B</text></svg></td><td>Dec 2026</td><td>Verified, and a certificate issued</td></tr>
+              <tr style="--i:2" class="red"><td><svg class="dl dl-red" viewBox="0 0 24 22" role="img" aria-label="C"><path d="M12 1.5L22.5 20.5H1.5Z"/><text x="12" y="17">C</text></svg></td><td>Dec 2026</td><td>Marked by the judges, 81 out of 100</td></tr>
             </tbody>
           </table>
           <div class="result tilt" data-cloud data-tilt="5">
             <svg class="cl" aria-hidden="true"><path pathLength="1"/></svg>
-            <svg class="dl dl-red" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 1.5L22.5 20.5H1.5Z"/><text x="12" y="17">B</text></svg>
-            <span class="tb-label">Result</span>
-            <p class="shipped">Shipped</p>
-            <span class="mk-date">A verified submission, built in a 24&#8209;hour sprint</span>
-            <dl class="facts">
-              <div><dt>On the clock</dt><dd><span class="num" data-count data-delay="1500" data-dur="1100">24</span> hours</dd></div>
-              <div><dt>Field</dt><dd><span class="num" data-count data-delay="1650">15,000</span>+ registrations</dd></div>
+            <svg class="dl dl-red" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 1.5L22.5 20.5H1.5Z"/><text x="12" y="17">C</text></svg>
+            <span class="tb-label">Judges’ marks</span>
+            <p class="mk-big" aria-label="81 out of 100"><span class="num" data-count aria-hidden="true">81</span><small aria-hidden="true">/100</small></p>
+            <span class="mk-date">Rated a solid build by four judges</span>
+            <dl class="readings">
+              <div style="--i:0"><dt>Weirdness</dt><dd><span class="gauge" style="--v:0.867" aria-hidden="true"><i></i></span><span class="val">26/30</span></dd></div>
+              <div style="--i:1"><dt>Helpfulness</dt><dd><span class="gauge" style="--v:0.850" aria-hidden="true"><i></i></span><span class="val">17/20</span></dd></div>
+              <div style="--i:2"><dt>Craft</dt><dd><span class="gauge" style="--v:0.650" aria-hidden="true"><i></i></span><span class="val">13/20</span></dd></div>
+              <div style="--i:3"><dt>Delight</dt><dd><span class="gauge" style="--v:0.933" aria-hidden="true"><i></i></span><span class="val">14/15</span></dd></div>
+              <div style="--i:4"><dt>Accessibility and performance</dt><dd><span class="gauge" style="--v:0.733" aria-hidden="true"><i></i></span><span class="val">11/15</span></dd></div>
             </dl>
           </div>
         </div>
@@ -936,6 +945,10 @@ html.has-cursor :is(a,button,[data-snap]),html.has-cursor :is(a,button,[data-sna
           <div class="story">
             <p style="--i:0">It is a real 404 page, served with the right status code for every address that doesn’t exist. It explains the error in English, Hindi and Spanish, captions every spoken line, turns off its flickers for people who prefer less motion, and keeps working offline.</p>
             <p style="--i:1">It is also this site’s own 404 page. Try any address here that doesn’t exist.</p>
+            <blockquote class="quote">
+              <p>“Turning a dead URL into the cut-out tape of a haunted 4-4 stoppage-time football match where every goal mutates Demon FC and leads into a Red Card boss fight is wildly original and ridiculously fun.”</p>
+              <footer>Judge Rhea, concept and anti-slop critic, 404 Hackathon</footer>
+            </blockquote>
           </div>
         </div>
         <div class="cell c-tb tb" data-rv>
@@ -946,7 +959,8 @@ html.has-cursor :is(a,button,[data-snap]),html.has-cursor :is(a,button,[data-sna
             <div style="--i:3"><dt>Theme</dt><dd>The Last Transmission</dd></div>
             <div class="r" style="--i:4"><dt>Team</dt><dd>Spartans, as captain</dd></div>
             <div class="wide" style="--i:5"><dt>Built with</dt><dd>HTML, CSS and JavaScript, canvas, a service worker</dd></div>
-            <div class="trio" style="--i:6"><span><span class="k">Sheet</span><span class="v">H-02 of 2</span></span><span><span class="k">Rev</span><span class="v">B</span></span><span><span class="k">Scale</span><span class="v">Metres</span></span></div>
+            <div class="wide" style="--i:6"><dt>Field</dt><dd><span class="num" data-count data-delay="900">15,000</span>+ registrations, 24 hours on the clock</dd></div>
+            <div class="trio" style="--i:7"><span><span class="k">Sheet</span><span class="v">H-02 of 2</span></span><span><span class="k">Rev</span><span class="v">C</span></span><span><span class="k">Scale</span><span class="v">Metres</span></span></div>
           </dl>
           <figure class="cert">
             <a class="cert-card tilt" data-tilt="11" href="hack404-certificate.pdf" target="_blank" rel="noopener"><span class="cert-turn"><img src="hack404-certificate.webp" width="720" height="509" loading="lazy" decoding="async" alt="Certificate of participation in haX.baby's 404 Hackathon, presented to Sachin Balakrishna, team Spartans, team captain"><span class="cert-back" aria-hidden="true"><span class="cb-no">H-02</span><span class="cb-t">Certificate</span></span></span><span class="glare" aria-hidden="true"></span></a>
